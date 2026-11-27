@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: opd_management
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-opd_demo}
+    ports:
+      - "3306:3306"
+    volumes:
+      - opd_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  opd_mysql_data:
